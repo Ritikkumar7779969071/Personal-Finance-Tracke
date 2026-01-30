@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Personal Finance Tracker</h1>
+
+    <section class="summary">
+      <div class="card"><h3>Total Income</h3><p id="totalIncome">₹0</p></div>
+      <div class="card"><h3>Total Expense</h3><p id="totalExpense">₹0</p></div>
+      <div class="card"><h3>Balance</h3><p id="balance">₹0</p></div>
+    </section>
+
+    <section class="form-section">
+      <h2>Add Transaction</h2>
+      <form id="txForm">
+        <input type="text" id="title" placeholder="Title (e.g., Lunch, Salary)" required />
+        <input type="number" id="amount" placeholder="Amount" step="0.01" required />
+        <select id="type" required>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input type="date" id="date" required />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="chat-section">
+      <h2>Transaction Log</h2>
+      <div id="chatLog" class="chat-box"></div>
+    </section>
+
+    <section class="list-section">
+      <h2>Transactions</h2>
+      <div class="filters">
+        <input type="text" id="search" placeholder="Search by title..." />
+        <select id="sort">
+          <option value="latest">Sort: Latest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="high">Amount: High → Low</option>
+          <option value="low">Amount: Low → High</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Amount (₹)</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="txBody"></tbody>
+      </table>
+      <button id="clearAll" class="danger">Clear All</button>
+    </section>
+
+    <section class="chart-section">
+      <h2>Monthly Summary</h2>
+      <select id="chartType">
+        <option value="bar">Bar Chart</option>
+        <option value="line">Line Chart</option>
+        <option value="pie">Pie Chart</option>
+      </select>
+      <canvas id="monthlyChart"></canvas>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
